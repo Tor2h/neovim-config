@@ -7,6 +7,7 @@ set("v", "K", ":m '<-2<CR>gv=gv")
 
 set("v", "<", "<gv", { desc = "Indent left and reselect" })
 set("v", ">", ">gv", { desc = "Indent right and reselect" })
+set("i", "jk", "<Esc>")
 
 set("n", "<C-d>", "<C-d>zz")
 set("n", "<C-u>", "<C-u>zz")
@@ -46,34 +47,23 @@ set("n", "<right>", "gt")
 set("n", "<leader>uw", ":set wrap!<CR>", opts)
 
 set("n", "<leader>x", function()
-  vim.diagnostic.open_float({ border = "rounded" })
+	vim.diagnostic.open_float({ border = "rounded" })
 end, { desc = "Error diagnostic" })
 
 set("n", "<leader>ge", function()
-  vim.diagnostic.jump({ count = 1, float = { border = "rounded" } })
+	vim.diagnostic.jump({ count = 1, float = { border = "rounded" } })
 end, { desc = "Next Error" })
 
 set("n", "<leader>gE", function()
-  vim.diagnostic.jump({ count = -1, float = { border = "rounded" } })
+	vim.diagnostic.jump({ count = -1, float = { border = "rounded" } })
 end, { desc = "Previous Error" })
 
-
 set("n", "<CR>", function()
-  ---@diagnostic disable-next-line: undefined-field
-  if vim.v.hlsearch == 1 then
-    vim.cmd.nohl()
-    return ""
-  else
-    return k("<CR>")
-  end
+	---@diagnostic disable-next-line: undefined-field
+	if vim.v.hlsearch == 1 then
+		vim.cmd.nohl()
+		return ""
+	else
+		return k("<CR>")
+	end
 end, { expr = true })
-
--- normal mode: format whole buffer
-vim.keymap.set('n', '<leader>j', function()
-  vim.lsp.buf.format({ async = true })
-end, { desc = 'Format buffer' })
-
--- visual mode: format only the selected lines
-vim.keymap.set('v', '<leader>j', function()
-  vim.lsp.buf.format({ async = true })
-end, { desc = 'Format selection' })
