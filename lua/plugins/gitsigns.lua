@@ -69,6 +69,23 @@ require("gitsigns").setup({
     map("n", "<leader>td", gitsigns.toggle_deleted, { desc = "Toggle deleted" })
     map("n", "<leader>tw", gitsigns.toggle_word_diff, { desc = "Toggle word diff" })
 
+    map("n", "<leader>hB", function()
+      vim.ui.input({ prompt = "Review base: ", default = "origin/master" }, function(base)
+        if not base or base == "" then
+          return
+        end
+        local result = vim.system({ "git", "merge-base", base, "HEAD" }, { text = true }):wait()
+        if result.code ~= 0 then
+          vim.notify("git merge-base failed: " .. (result.stderr or ""), vim.log.levels.ERROR)
+          return
+        end
+        gitsigns.change_base(vim.trim(result.stdout), true)
+      end)
+    end, { desc = "Review against base (merge-base)" })
+    map("n", "<leader>h0", function()
+      gitsigns.reset_base(true)
+    end, { desc = "Reset review base" })
+
     map({ "o", "x" }, "ih", gitsigns.select_hunk)
   end,
 })

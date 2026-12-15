@@ -8,7 +8,15 @@ require("mini.pairs").setup({ version = false })
 
 require("mini.icons").setup({ version = false })
 
-require("mini.ai").setup({ version = false })
+-- Leave an/in/al/il to builtins: treesitter node select (0.12) and buffer/line (0.13).
+require("mini.ai").setup({
+	mappings = {
+		around_next = "",
+		inside_next = "",
+		around_last = "",
+		inside_last = "",
+	},
+})
 
 require("mini.surround").setup({ version = false })
 

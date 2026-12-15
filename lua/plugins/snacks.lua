@@ -8,7 +8,7 @@ vim.fn.mkdir(vim.fn.stdpath("cache"), "p")
 require("snacks").setup({
 	bigfile = { enabled = true },
 	input = { enabled = true },
-	notifier = { enabled = true, timeout = 3000 },
+	notifier = { enabled = false }, -- Messages are handled by ui2 (config/options.lua).
 	picker = {
 		hidden = true,
 		enabled = true,
@@ -23,9 +23,6 @@ require("snacks").setup({
 	quickfile = { enabled = true },
 	scope = { enabled = true },
 	-- statuscolumn = { enabled = true },
-	styles = {
-		notification = { wo = { wrap = true } },
-	},
 })
 
 local function map(mode, lhs, rhs, opts)
@@ -43,7 +40,6 @@ map("n", "<leader>e", "<cmd>lua require('snacks.picker').smart()<CR>", { desc = 
 map("n", "<leader>,", "<cmd>lua require('snacks.picker').buffers()<CR>", { desc = "Buffers" })
 map("n", "<leader>/", "<cmd>lua require('snacks.picker').grep()<CR>", { desc = "Grep" })
 map("n", "<leader>:", "<cmd>lua require('snacks.picker').command_history()<CR>", { desc = "Command History" })
-map("n", "<leader>hn", "<cmd>lua require('snacks.picker').notifications()<CR>", { desc = "Notification History" })
 map("n", "<leader>r", "<cmd>lua require('snacks').explorer()<CR>", { desc = "File Explorer" })
 
 -- Find
@@ -67,6 +63,12 @@ map("n", "<leader>gs", "<cmd>lua require('snacks.picker').git_status()<CR>", { d
 map("n", "<leader>gS", "<cmd>lua require('snacks.picker').git_stash()<CR>", { desc = "Git Stash" })
 map("n", "<leader>gd", "<cmd>lua require('snacks.picker').git_diff()<CR>", { desc = "Git Diff (Hunks)" })
 map("n", "<leader>gf", "<cmd>lua require('snacks.picker').git_log_file()<CR>", { desc = "Git Log File" })
+map(
+	"n",
+	"<leader>gD",
+	"<cmd>lua require('snacks.picker').git_diff({ base = 'origin/master' })<CR>",
+	{ desc = "Git Diff vs origin/master (PR hunks)" }
+)
 
 -- Grep
 map("n", "<leader>sb", "<cmd>lua require('snacks.picker').lines()<CR>", { desc = "Buffer Lines" })
@@ -114,13 +116,12 @@ map(
 map("n", "<leader>Z", "<cmd>lua require('snacks.zen').zoom()<CR>", { desc = "Toggle Zoom" })
 map("n", "<leader>.", "<cmd>lua require('snacks').scratch()<CR>", { desc = "Toggle Scratch Buffer" })
 map("n", "<leader>S", "<cmd>lua require('snacks.scratch').select()<CR>", { desc = "Select Scratch Buffer" })
-map("n", "<leader>un", "<cmd>lua require('snacks.notifier').show_history()<CR>", { desc = "Notification History" })
+map("n", "<leader>un", "<cmd>messages<CR>", { desc = "Message History" })
 map("n", "<leader>bd", "<cmd>lua require('snacks').bufdelete()<CR>", { desc = "Delete Buffer" })
 map("n", "<leader>cR", "<cmd>lua require('snacks.rename').rename_file()<CR>", { desc = "Rename File" })
 map("n", "<leader>gB", "<cmd>lua require('snacks').gitbrowse()<CR>", { desc = "Git Browse" })
 map("v", "<leader>gB", "<cmd>lua require('snacks').gitbrowse()<CR>", { desc = "Git Browse" })
 map("n", "<leader>gg", "<cmd>lua require('snacks').lazygit()<CR>", { desc = "Lazygit" })
-map("n", "<leader>uN", "<cmd>lua require('snacks.notifier').hide()<CR>", { desc = "Dismiss All Notifications" })
 map("t", "<c-/>", "<cmd>lua require('snacks').terminal()<CR>", { desc = "Toggle Terminal" })
 map("n", "<c-/>", "<cmd>lua require('snacks').terminal()<CR>", { desc = "Toggle Terminal" })
 map("n", "]]", "<cmd>lua require('snacks.words').jump(vim.v.count1)<CR>", { desc = "Next Reference" })

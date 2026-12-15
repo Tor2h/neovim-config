@@ -56,7 +56,7 @@ return {
       client:exec_cmd({
         title = 'Migrate Component to Svelte 5 Syntax',
         command = 'migrate_to_svelte_5',
-        arguments = { vim.uri_from_bufnr(bufnr) },
+        arguments = { vim.uri.from_buf(bufnr) },
       })
     end, { desc = 'Migrate Component to Svelte 5 Syntax' })
   end,

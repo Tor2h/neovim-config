@@ -11,9 +11,16 @@ local function enable_treesitter(bufnr)
 	pcall(vim.treesitter.start, bufnr)
 
 	if filetype ~= 'cs' then
-		vim.bo[bufnr].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+		vim.bo[bufnr].indentexpr = function()
+			return require('nvim-treesitter').indentexpr()
+		end
 	end
 end
+
+-- Tree-sitter folding; config/lsp.lua switches to LSP folding ranges when supported.
+vim.o.foldmethod = 'expr'
+vim.o.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
+vim.o.foldlevelstart = 99
 
 vim.pack.add({
 	{

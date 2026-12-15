@@ -23,49 +23,11 @@ local modes = {
 
 function _G._statusline()
     local mode = modes[vim.fn.mode()] or vim.fn.mode():upper()
-
     local path = vim.fn.pathshorten(vim.fn.expand("%:~:."))
-
-    local diag = ""
-
-    local counts = vim.diagnostic.count(0) or {}
-
-    local severities = {
-        vim.diagnostic.severity.ERROR,
-        vim.diagnostic.severity.WARN,
-        vim.diagnostic.severity.INFO,
-        vim.diagnostic.severity.HINT,
-    }
-
     local modified = vim.bo.modified and " ● " or ""
-
-    local icons = {
-        " ",
-        " ",
-        " ",
-        " ",
-    }
-
-    local highlights = {
-        "DiagnosticError",
-        "DiagnosticWarn",
-        "DiagnosticInfo",
-        "DiagnosticHint",
-    }
-
-    for i, severity in ipairs(severities) do
-        local count = counts[severity]
-
-        if count and count > 0 then
-            diag = diag
-                .. "%#"
-                .. highlights[i]
-                .. "#"
-                .. icons[i]
-                .. count
-                .. "%* "
-        end
-    end
+    -- Formatted via `status.format` in vim.diagnostic.config (config/lsp.lua).
+    local diag = vim.diagnostic.status()
+    local progress = vim.ui.progress_status()
 
     return table.concat({
         "%#StlMode# ",
@@ -74,20 +36,15 @@ function _G._statusline()
         path,
         modified,
         "%=",
-        diag,
+        progress ~= "" and (progress .. " ") or "",
+        diag ~= "" and (diag .. " ") or "",
         vim.bo.filetype,
         " %l:%c",
     })
 end
 
-vim.api.nvim_create_autocmd({ "BufEnter", "BufWritePost" }, {
-    callback = function()
-        vim.b.rel_path = vim.fn.expand("%:~:.")
-        vim.cmd.redrawstatus()
-    end,
-})
-
-vim.api.nvim_create_autocmd("DiagnosticChanged", {
+vim.api.nvim_create_autocmd("Progress", {
+    group = vim.api.nvim_create_augroup("plugins.statusline", { clear = true }),
     callback = function()
         vim.cmd.redrawstatus()
     end,

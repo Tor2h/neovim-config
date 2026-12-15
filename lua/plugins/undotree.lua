@@ -1,6 +1,5 @@
-vim.pack.add({ 'https://github.com/jiaoshijie/undotree' })
-require("undotree").setup()
+vim.cmd.packadd("nvim.undotree")
 
-vim.keymap.set('n', '<leader>ut', function()
-  require('undotree').toggle()
-end, { desc = "undotree", noremap = true, silent = true })
+vim.keymap.set("n", "<leader>ut", function()
+	require("undotree").open()
+end, { desc = "undotree", silent = true })

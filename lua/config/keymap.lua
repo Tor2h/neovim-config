@@ -46,6 +46,17 @@ set("n", "<right>", "gt")
 
 set("n", "<leader>uw", ":set wrap!<CR>", opts)
 
+set("x", "<leader>gy", function()
+	local s, e = vim.fn.line("v"), vim.fn.line(".")
+	if s > e then
+		s, e = e, s
+	end
+	local path = vim.fn.fnamemodify(vim.api.nvim_buf_get_name(0), ":.")
+	local code = table.concat(vim.api.nvim_buf_get_lines(0, s - 1, e, false), "\n")
+	vim.fn.setreg("+", ("%s:%d-%d\n```%s\n%s\n```"):format(path, s, e, vim.bo.filetype, code))
+	vim.notify(("Yanked %s:%d-%d"):format(path, s, e))
+end, { desc = "Yank code reference (path:lines + code)" })
+
 set("n", "<leader>x", function()
 	vim.diagnostic.open_float({ border = "rounded" })
 end, { desc = "Error diagnostic" })

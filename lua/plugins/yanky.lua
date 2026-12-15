@@ -1,10 +1,6 @@
 vim.pack.add({ 'https://github.com/gbprod/yanky.nvim' })
 require("yanky").setup()
 
-if package.loaded["telescope"] then
-  pcall(require("telescope").load_extension, "yank_history")
-end
-
 local set = vim.keymap.set
 set({ "n", "x" }, "p", "<Plug>(YankyPutAfter)")
 set({ "n", "x" }, "P", "<Plug>(YankyPutBefore)")
